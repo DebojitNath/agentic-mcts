@@ -115,7 +115,25 @@ python -m agentic_mcts.cli --base-url "https://api.openai.com/v1" --model "gpt-4
 
 ---
 
-## Benchmark Results (Game of 24, `dev_set.json` — 30 Puzzles)
+## Benchmark Results
+
+### 100-Puzzle Frozen Eval Set (`eval_set.json`, `qwen2.5:7b-instruct`)
+
+Measured on `results/game24/eval_set.json` (100 disjoint puzzles, dataset hash `4ad37ae23858`, commit `8200fcd`) on a Kaggle Tesla T4 via Ollama (`budget = 45` LLM calls, `parallel_leaves=4`, `max_concurrency=4`, `prune_threshold=0.0`, `seed=0`; executed notebook saved in `notebooks/outputs/agentic-mcts-eval-100.ipynb`):
+
+| Budget (calls) | Method | Solved | Accuracy | 95% Wilson CI | Mean Calls | Mean Tokens | Mean Wall (s) |
+|---:|---|---:|---:|---|---:|---:|---:|
+| 45 | `zero_shot` | 0 / 100 | 0.0% | [0.0000, 0.0370] | 1.0 | 74 | 0.78 |
+| 45 | `cot` | 2 / 100 | 2.0% | [0.0055, 0.0700] | 1.0 | 492 | 12.97 |
+| 45 | `react_greedy` | 0 / 100 | 0.0% | [0.0000, 0.0370] | 3.0 | 561 | 1.23 |
+| 45 | `best_of_n` | 6 / 100 | 6.0% | [0.0278, 0.1248] | 43.3 | 8,237 | 18.14 |
+| 45 | `mcts` | **34 / 100** | **34.0%** | **[0.2546, 0.4372]** | **22.6** | **3,695** | 22.86 |
+
+**Takeaway:** At an equal 45-call budget, **`mcts` achieves 34.0% accuracy (`34 / 100`) vs. `6.0%` for `best_of_n` (+28.0 percentage points / 5.67×) and `2.0%` for `cot`**, with non-overlapping 95% Wilson confidence intervals, while using **48% fewer LLM calls** (`22.6` vs. `43.3`) and **55% fewer tokens** (`3,695` vs. `8,237`) by stopping early once a solution is deterministically verified.
+
+---
+
+### 30-Puzzle Dev Set (`dev_set.json`, `qwen2.5:3b-instruct`)
 
 Measured on `results/game24/dev_set.json` with local Ollama (`qwen2.5:3b-instruct`, seed `0`, `parallel_leaves=2`, `max_concurrency=4`), saved in `results/game24/dev_curve/curve_seed_0.json`:
 
@@ -148,7 +166,7 @@ Disabling hard critic pruning (`prune_threshold: 0.1 → 0.0`) prevented noisy `
 ## Project Status & Roadmap
 
 - [x] **Phase 0–4**: MCTS core, Game of 24 task, OpenAI-compatible client, on-disk cache, JSONL traces, CLI, and parallel `asyncio` engine with virtual loss.
-- [x] **Phase 5 (Dev Benchmark)**: Baselines (`zero_shot`, `cot`, `react_greedy`, `best_of_n`), Wilson CI stats, frozen dev/eval datasets, and 30-puzzle `dev_set.json` benchmark (`qwen2.5:3b-instruct`).
+- [x] **Phase 5**: Baselines (`zero_shot`, `cot`, `react_greedy`, `best_of_n`), Wilson CI stats, frozen dev/eval datasets, 30-puzzle `dev_set.json` benchmark (`qwen2.5:3b-instruct`), and 100-puzzle `eval_set.json` benchmark (`qwen2.5:7b-instruct`).
 - [ ] **Phase 6**: Resource-limited subprocess sandbox and HumanEval code-generation subset.
 - [ ] **Phase 7**: Tree visualizer (`.dot` / Mermaid / ASCII), ablation studies, and benchmark result plots.
 
