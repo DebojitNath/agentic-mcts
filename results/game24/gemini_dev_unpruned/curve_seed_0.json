@@ -1,0 +1,16 @@
+[
+  {
+    "budget_calls": 45,
+    "method": "mcts",
+    "total": 5,
+    "solved": 1,
+    "accuracy": 0.2,
+    "wilson_95_ci": [
+      0.0362,
+      0.6245
+    ],
+    "mean_llm_calls": 21.6,
+    "mean_tokens": 3876.2,
+    "mean_wall_clock_s": 28.45
+  }
+]

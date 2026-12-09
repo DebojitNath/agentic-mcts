@@ -1,0 +1,21 @@
+{
+  "model": "models/gemini-3.5-flash-lite",
+  "seed": 0,
+  "max_llm_calls": 45,
+  "dataset_hash": "508d896e7ba7042bbc82a3c2d01a50043104caf7ef5127b9f30a807473dc7c26",
+  "git_commit": "7d46937",
+  "methods": {
+    "mcts": {
+      "total": 5,
+      "solved": 1,
+      "accuracy": 0.2,
+      "wilson_95_ci": [
+        0.0362,
+        0.6245
+      ],
+      "mean_llm_calls": 21.6,
+      "mean_tokens": 3876.2,
+      "mean_wall_clock_s": 28.45
+    }
+  }
+}

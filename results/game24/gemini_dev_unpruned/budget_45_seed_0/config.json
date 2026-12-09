@@ -1,0 +1,17 @@
+{
+  "c": 1.414,
+  "k": 3,
+  "max_iterations": 45,
+  "max_depth": 3,
+  "parallel_leaves": 2,
+  "max_concurrency": 2,
+  "beta": 0.7,
+  "prune_threshold": 0.0,
+  "max_llm_calls": 45,
+  "max_total_tokens": 100000,
+  "policy_temperature": 0.8,
+  "critic_temperature": 0.0,
+  "per_call_timeout_s": 30.0,
+  "wall_clock_timeout_s": 120.0,
+  "seed": 0
+}

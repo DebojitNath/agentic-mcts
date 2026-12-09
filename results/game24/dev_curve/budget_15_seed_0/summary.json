@@ -1,0 +1,33 @@
+{
+  "model": "qwen2.5:3b-instruct",
+  "seed": 0,
+  "max_llm_calls": 15,
+  "dataset_hash": "508d896e7ba7042bbc82a3c2d01a50043104caf7ef5127b9f30a807473dc7c26",
+  "git_commit": "7d46937",
+  "methods": {
+    "best_of_n": {
+      "total": 30,
+      "solved": 2,
+      "accuracy": 0.0667,
+      "wilson_95_ci": [
+        0.0185,
+        0.2132
+      ],
+      "mean_llm_calls": 14.4,
+      "mean_tokens": 2873.2,
+      "mean_wall_clock_s": 5.2401
+    },
+    "mcts": {
+      "total": 30,
+      "solved": 1,
+      "accuracy": 0.0333,
+      "wilson_95_ci": [
+        0.0059,
+        0.1667
+      ],
+      "mean_llm_calls": 15.0,
+      "mean_tokens": 2494.3,
+      "mean_wall_clock_s": 6.838
+    }
+  }
+}

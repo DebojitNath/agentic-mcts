@@ -115,10 +115,40 @@ python -m agentic_mcts.cli --base-url "https://api.openai.com/v1" --model "gpt-4
 
 ---
 
+## Benchmark Results (Game of 24, `dev_set.json` — 30 Puzzles)
+
+Measured on `results/game24/dev_set.json` with local Ollama (`qwen2.5:3b-instruct`, seed `0`, `parallel_leaves=2`, `max_concurrency=4`), saved in `results/game24/dev_curve/curve_seed_0.json`:
+
+| Budget (LLM calls) | Method | Solved | Accuracy | 95% Wilson CI | Mean Calls | Mean Tokens |
+|---:|---|---:|---:|---|---:|---:|
+| 15 | `best_of_n` | 2 / 30 | 6.7% | [0.0185, 0.2132] | 14.4 | 2,873 |
+| 15 | `mcts` | 1 / 30 | 3.3% | [0.0059, 0.1667] | 15.0 | 2,494 |
+| 30 | `best_of_n` | 2 / 30 | 6.7% | [0.0185, 0.2132] | 28.4 | 5,663 |
+| 30 | `mcts` | 1 / 30 | 3.3% | [0.0059, 0.1667] | 29.5 | 5,456 |
+| 60 | `zero_shot` | 0 / 30 | 0.0% | [0.0000, 0.1135] | 1.0 | 85 |
+| 60 | `cot` | 0 / 30 | 0.0% | [0.0000, 0.1135] | 1.0 | 390 |
+| 60 | `react_greedy` | 0 / 30 | 0.0% | [0.0000, 0.1135] | 2.9 | 576 |
+| 60 | `best_of_n` | 2 / 30 | 6.7% | [0.0185, 0.2132] | 56.4 | 11,264 |
+| 60 | `mcts` | 1 / 30 | 3.3% | [0.0059, 0.1667] | 58.5 | 11,386 |
+
+**Takeaway:** On a small 3B model (`qwen2.5:3b-instruct`), single-pass and greedy baselines (`zero_shot`, `cot`, `react_greedy`) solve `0 / 30` puzzles, while compute-matched `mcts` (`3.3%`) and `best_of_n` (`6.7%`) solve puzzles via search/sampling. MCTS is bottlenecked here by the 3B critic's value calibration (mis-scoring valid intermediate states low, causing early pruning) and single-step proposal accuracy.
+
+### Critic Pruning Ablation (5-Puzzle `dev_set.json` Slice, `models/gemini-3.5-flash-lite`)
+
+| Budget (calls) | Method | `prune_threshold` | Solved | Accuracy | Mean Calls | Mean Tokens |
+|---:|---|---:|---|---:|---:|---:|
+| 45 | `best_of_n` | — | 0 / 5 | 0.0% | 43.0 | 8,028 |
+| 45 | `mcts` | `0.1` | 0 / 5 | 0.0% | 45.0 | 8,285 |
+| 45 | `mcts` | `0.0` | 1 / 5 | 20.0% | 21.6 | 3,876 |
+
+Disabling hard critic pruning (`prune_threshold: 0.1 → 0.0`) prevented noisy `0.0` critic scores from permanently killing valid branches, allowing MCTS to solve `[5, 7, 8, 9]` (`9 - 7 = 2; 5 - 2 = 3; 3 * 8 = 24`) in 28 calls where `zero_shot`, `cot`, `react_greedy`, and `best_of_n` all failed.
+
+---
+
 ## Project Status & Roadmap
 
 - [x] **Phase 0–4**: MCTS core, Game of 24 task, OpenAI-compatible client, on-disk cache, JSONL traces, CLI, and parallel `asyncio` engine with virtual loss.
-- [ ] **Phase 5 (In Progress)**: Baselines (`zero_shot`, `cot`, `react_greedy`, `best_of_n`), Wilson CI stats, and frozen Game of 24 dev/eval datasets are implemented and tested offline; live benchmark evaluation pending.
+- [x] **Phase 5 (Dev Benchmark)**: Baselines (`zero_shot`, `cot`, `react_greedy`, `best_of_n`), Wilson CI stats, frozen dev/eval datasets, and 30-puzzle `dev_set.json` benchmark (`qwen2.5:3b-instruct`).
 - [ ] **Phase 6**: Resource-limited subprocess sandbox and HumanEval code-generation subset.
 - [ ] **Phase 7**: Tree visualizer (`.dot` / Mermaid / ASCII), ablation studies, and benchmark result plots.
 

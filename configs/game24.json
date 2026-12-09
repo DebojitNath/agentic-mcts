@@ -7,7 +7,7 @@
     "parallel_leaves": 1,
     "max_concurrency": 4,
     "beta": 0.7,
-    "prune_threshold": 0.1,
+    "prune_threshold": 0.0,
     "max_llm_calls": 200,
     "max_total_tokens": 100000,
     "policy_temperature": 0.8,

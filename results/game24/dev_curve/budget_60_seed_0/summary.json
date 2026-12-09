@@ -1,0 +1,69 @@
+{
+  "model": "qwen2.5:3b-instruct",
+  "seed": 0,
+  "max_llm_calls": 60,
+  "dataset_hash": "508d896e7ba7042bbc82a3c2d01a50043104caf7ef5127b9f30a807473dc7c26",
+  "git_commit": "7d46937",
+  "methods": {
+    "zero_shot": {
+      "total": 30,
+      "solved": 0,
+      "accuracy": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.1135
+      ],
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 84.63,
+      "mean_wall_clock_s": 0.4078
+    },
+    "cot": {
+      "total": 30,
+      "solved": 0,
+      "accuracy": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.1135
+      ],
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 389.93,
+      "mean_wall_clock_s": 4.9109
+    },
+    "react_greedy": {
+      "total": 30,
+      "solved": 0,
+      "accuracy": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.1135
+      ],
+      "mean_llm_calls": 2.87,
+      "mean_tokens": 576.2,
+      "mean_wall_clock_s": 1.1391
+    },
+    "best_of_n": {
+      "total": 30,
+      "solved": 2,
+      "accuracy": 0.0667,
+      "wilson_95_ci": [
+        0.0185,
+        0.2132
+      ],
+      "mean_llm_calls": 56.4,
+      "mean_tokens": 11263.57,
+      "mean_wall_clock_s": 10.8313
+    },
+    "mcts": {
+      "total": 30,
+      "solved": 1,
+      "accuracy": 0.0333,
+      "wilson_95_ci": [
+        0.0059,
+        0.1667
+      ],
+      "mean_llm_calls": 58.5,
+      "mean_tokens": 11385.5,
+      "mean_wall_clock_s": 0.0245
+    }
+  }
+}

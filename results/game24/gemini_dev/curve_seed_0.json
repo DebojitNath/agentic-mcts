@@ -1,0 +1,30 @@
+[
+  {
+    "budget_calls": 45,
+    "method": "best_of_n",
+    "total": 5,
+    "solved": 0,
+    "accuracy": 0.0,
+    "wilson_95_ci": [
+      0.0,
+      0.4345
+    ],
+    "mean_llm_calls": 43.0,
+    "mean_tokens": 8027.8,
+    "mean_wall_clock_s": 116.4844
+  },
+  {
+    "budget_calls": 45,
+    "method": "mcts",
+    "total": 5,
+    "solved": 0,
+    "accuracy": 0.0,
+    "wilson_95_ci": [
+      0.0,
+      0.4345
+    ],
+    "mean_llm_calls": 45.0,
+    "mean_tokens": 8285.0,
+    "mean_wall_clock_s": 3.8624
+  }
+]

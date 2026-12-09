@@ -1,0 +1,128 @@
+[
+  {
+    "budget_calls": 15,
+    "method": "best_of_n",
+    "total": 30,
+    "solved": 2,
+    "accuracy": 0.0667,
+    "wilson_95_ci": [
+      0.0185,
+      0.2132
+    ],
+    "mean_llm_calls": 14.4,
+    "mean_tokens": 2873.2,
+    "mean_wall_clock_s": 5.2401
+  },
+  {
+    "budget_calls": 15,
+    "method": "mcts",
+    "total": 30,
+    "solved": 1,
+    "accuracy": 0.0333,
+    "wilson_95_ci": [
+      0.0059,
+      0.1667
+    ],
+    "mean_llm_calls": 15.0,
+    "mean_tokens": 2494.3,
+    "mean_wall_clock_s": 6.838
+  },
+  {
+    "budget_calls": 30,
+    "method": "best_of_n",
+    "total": 30,
+    "solved": 2,
+    "accuracy": 0.0667,
+    "wilson_95_ci": [
+      0.0185,
+      0.2132
+    ],
+    "mean_llm_calls": 28.4,
+    "mean_tokens": 5663.23,
+    "mean_wall_clock_s": 5.1854
+  },
+  {
+    "budget_calls": 30,
+    "method": "mcts",
+    "total": 30,
+    "solved": 1,
+    "accuracy": 0.0333,
+    "wilson_95_ci": [
+      0.0059,
+      0.1667
+    ],
+    "mean_llm_calls": 29.5,
+    "mean_tokens": 5455.53,
+    "mean_wall_clock_s": 0.9672
+  },
+  {
+    "budget_calls": 60,
+    "method": "zero_shot",
+    "total": 30,
+    "solved": 0,
+    "accuracy": 0.0,
+    "wilson_95_ci": [
+      0.0,
+      0.1135
+    ],
+    "mean_llm_calls": 1.0,
+    "mean_tokens": 84.63,
+    "mean_wall_clock_s": 0.4078
+  },
+  {
+    "budget_calls": 60,
+    "method": "cot",
+    "total": 30,
+    "solved": 0,
+    "accuracy": 0.0,
+    "wilson_95_ci": [
+      0.0,
+      0.1135
+    ],
+    "mean_llm_calls": 1.0,
+    "mean_tokens": 389.93,
+    "mean_wall_clock_s": 4.9109
+  },
+  {
+    "budget_calls": 60,
+    "method": "react_greedy",
+    "total": 30,
+    "solved": 0,
+    "accuracy": 0.0,
+    "wilson_95_ci": [
+      0.0,
+      0.1135
+    ],
+    "mean_llm_calls": 2.87,
+    "mean_tokens": 576.2,
+    "mean_wall_clock_s": 1.1391
+  },
+  {
+    "budget_calls": 60,
+    "method": "best_of_n",
+    "total": 30,
+    "solved": 2,
+    "accuracy": 0.0667,
+    "wilson_95_ci": [
+      0.0185,
+      0.2132
+    ],
+    "mean_llm_calls": 56.4,
+    "mean_tokens": 11263.57,
+    "mean_wall_clock_s": 10.8313
+  },
+  {
+    "budget_calls": 60,
+    "method": "mcts",
+    "total": 30,
+    "solved": 1,
+    "accuracy": 0.0333,
+    "wilson_95_ci": [
+      0.0059,
+      0.1667
+    ],
+    "mean_llm_calls": 58.5,
+    "mean_tokens": 11385.5,
+    "mean_wall_clock_s": 0.0245
+  }
+]

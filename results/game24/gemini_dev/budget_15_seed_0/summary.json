@@ -1,0 +1,69 @@
+{
+  "model": "models/gemini-3.5-flash-lite",
+  "seed": 0,
+  "max_llm_calls": 15,
+  "dataset_hash": "508d896e7ba7042bbc82a3c2d01a50043104caf7ef5127b9f30a807473dc7c26",
+  "git_commit": "7d46937",
+  "methods": {
+    "zero_shot": {
+      "total": 5,
+      "solved": 1,
+      "accuracy": 0.2,
+      "wilson_95_ci": [
+        0.0362,
+        0.6245
+      ],
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 93.6,
+      "mean_wall_clock_s": 0.003
+    },
+    "cot": {
+      "total": 5,
+      "solved": 1,
+      "accuracy": 0.2,
+      "wilson_95_ci": [
+        0.0362,
+        0.6245
+      ],
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 494.4,
+      "mean_wall_clock_s": 0.0
+    },
+    "react_greedy": {
+      "total": 5,
+      "solved": 0,
+      "accuracy": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.4345
+      ],
+      "mean_llm_calls": 3.0,
+      "mean_tokens": 566.4,
+      "mean_wall_clock_s": 0.0
+    },
+    "best_of_n": {
+      "total": 5,
+      "solved": 0,
+      "accuracy": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.4345
+      ],
+      "mean_llm_calls": 15.0,
+      "mean_tokens": 2804.6,
+      "mean_wall_clock_s": 10.3656
+    },
+    "mcts": {
+      "total": 5,
+      "solved": 0,
+      "accuracy": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.4345
+      ],
+      "mean_llm_calls": 15.0,
+      "mean_tokens": 2543.8,
+      "mean_wall_clock_s": 13.1064
+    }
+  }
+}

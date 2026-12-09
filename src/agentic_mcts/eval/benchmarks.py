@@ -274,6 +274,7 @@ async def _run_cli(args: argparse.Namespace) -> int:
                 max_llm_calls=budget_calls,
                 parallel_leaves=args.parallel_leaves,
                 max_concurrency=args.max_concurrency,
+                prune_threshold=args.prune_threshold,
                 seed=args.seed,
             )
             run_dir = out_root / f"budget_{budget_calls}_seed_{args.seed}"
@@ -321,6 +322,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=0, help="RNG seed")
     parser.add_argument("--parallel-leaves", type=int, default=4, help="MCTS parallel_leaves")
     parser.add_argument("--max-concurrency", type=int, default=4, help="Max concurrent HTTP calls")
+    parser.add_argument(
+        "--prune-threshold", type=float, default=0.0, help="MCTS critic prune threshold"
+    )
     parser.add_argument("--limit", type=int, default=None, help="Optional max puzzles to run")
     parser.add_argument(
         "--budgets",
